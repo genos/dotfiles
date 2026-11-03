@@ -15,6 +15,7 @@ passive: bin/passive
 tmux.conf: .tmux.conf
 tufte_template.tex: .pandoc/templates/tufte_template.tex
 UPUPANDAWAY: bin/UPUPANDAWAY
+todo.cfg: .todo.cfg
 vim: .vim
 vimrc: .vimrc
 weasel: bin/weasel
