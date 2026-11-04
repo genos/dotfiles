@@ -22,7 +22,6 @@ Plug 'tpope/vim-commentary'
 Plug 'tpope/vim-repeat'
 Plug 'tpope/vim-sensible'
 Plug 'tpope/vim-surround'
-Plug 'vim-scripts/VimCompletesMe'
 if !has('nvim')
   Plug 'rhysd/vim-healthcheck'
 endif

@@ -58,6 +58,7 @@ export LANG=en_US.UTF-8
 export LC_ALL=en_US.UTF-8
 export SAVEHIST=10000
 export SHELL='/usr/local/bin/zsh'
+export TODO_DIR="$HOME/Dropbox"
 
 fpath=(
   $HOME/.zfunc
