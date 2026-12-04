@@ -11,6 +11,7 @@ endif
 call plug#begin('~/.vim/plugged')
 Plug 'dense-analysis/ale'
 Plug 'eraserhd/parinfer-rust', {'do': 'cargo build --release'}
+Plug 'ervandew/supertab'
 Plug 'freitass/todo.txt-vim'
 Plug 'godlygeek/tabular'
 Plug 'joom/latex-unicoder.vim'
@@ -90,10 +91,11 @@ let g:ale_linters = {
                     \ 'javascript': ['biome'],
                     \ 'javascriptreact': ['biome'],
                     \ 'ocaml': ['ocamllsp'],
-                    \ 'python': ['pyright', 'ruff'],
+                    \ 'python': ['ruff', 'ty'],
                     \ 'rust': ['analyzer'],
                     \ 'typescript': ['tsserver'],
                     \ 'typescriptreact': ['tsserver'],
+                    \ 'zig': ['zls'],
                     \}
 let g:ale_fixers = { '*': ['remove_trailing_lines', 'trim_whitespace'],
                    \ 'elm': ['elm-format'],
@@ -106,7 +108,9 @@ let g:ale_fixers = { '*': ['remove_trailing_lines', 'trim_whitespace'],
                    \ 'rust': ['rustfmt'],
                    \ 'typescript': ['biome'],
                    \ 'typescriptreact': ['biome'],
+                   \ 'zig': ['zigfmt'],
                    \}
+let g:ale_haskell_ormolu_options = '--stdin-input-file %s'
 "ALE rust format edition
 let g:ale_rust_rustfmt_options = '--edition 2024'
 "ALE use uv virtualenvs
