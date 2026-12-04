@@ -5,3 +5,4 @@ font-thicken = true
 font-thicken-strength = 1
 theme = Molokai
 keybind = ctrl+[=text:\x1b
+shell-integration=none
