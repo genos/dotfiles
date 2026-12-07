@@ -1,6 +1,7 @@
 [user]
 	name = Graham Enos
 	email = graham.enos@ionq.co
+	signingkey = ~/.ssh/id_ecdsa_github.pub
 [alias]
 	a = add
 	c = commit
@@ -13,16 +14,20 @@
 	st = status
 [color]
 	ui = auto
+[commit]
+	gpgsign = true
 [core]
 	excludesfile = /Users/graham/.gitignore_global
-[push]
-    default = matching
-[init]
-	defaultBranch = main
-[pull]
-	ff = only
 [filter "lfs"]
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
 	required = true
+[gpg]
+	format = ssh
+[init]
+	defaultBranch = main
+[push]
+    default = matching
+[pull]
+	ff = only
