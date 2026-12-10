@@ -23,9 +23,6 @@ Plug 'tpope/vim-commentary'
 Plug 'tpope/vim-repeat'
 Plug 'tpope/vim-sensible'
 Plug 'tpope/vim-surround'
-if !has('nvim')
-  Plug 'rhysd/vim-healthcheck'
-endif
 call plug#end()
 
 "Turn off some optional things
@@ -33,6 +30,12 @@ let g:loaded_node_provider = 0
 let g:loaded_ruby_provider = 0
 let g:loaded_perl_provider = 0
 let g:loaded_python3_provider = 0
+
+"Update when changed elsewhere
+set autoread
+let &t_fe = "\<Esc>[?1004h"
+let &t_fd = "\<Esc>[?1004l"
+autocmd FocusGained,BufEnter * checktime
 
 "Explicitly set clipboard (speeds things up by skipping system call)
 let g:clipboard = { 'name': 'pbcopy',
