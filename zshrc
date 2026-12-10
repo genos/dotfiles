@@ -143,12 +143,15 @@ zstyle ':completion:*' completer _expand _complete _approximate _ignored
 zstyle ':completion:*:*:kill:*:processes' list-colors '=(#b) #([0-9]#) ([0-9a-z-]#)*=01;34=0=01'
 # Completion.
 autoload -Uz compinit
-if [[ -e $HOME/.zcompdump ]] && [[ -n $(find $HOME/.zcompdump -mtime +1) ]]; then
-  rm -f $HOME/.zcompdump
-  compinit
+zcompdump="$HOME/.zcompdump"
+stale_dump=($zcompdump(N.mh+24))
+if [[ ! -f "$zcompdump" ]] || (( $#stale_dump )); then
+  compinit -i -d "$zcompdump"
+  { zcompile "$zcompdump" } &!
 else
-  compinit -C
+  compinit -C -i -d "$zcompdump"
 fi
+unset zcompdump stale_dump
 
 # homebrew
 [[ -f $(brew --prefix)/bin/brew ]] && eval "$($(brew --prefix)/bin/brew shellenv)"
